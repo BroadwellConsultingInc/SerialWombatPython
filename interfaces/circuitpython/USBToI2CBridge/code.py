@@ -220,9 +220,15 @@ while True:
             if count >= 9:
 
                 try:
+                    if (tx[0] == 0x01): #Directed at the bridge itself
+                        if (tx[1] == 1): #Bridge Version
+                            response = bytearray([ord('S'),ord('W'),ord('B'),ord('R'), 2,2,61,0x55])
+                            serial.write(response)
+
+
                     # If the first byte of the actual Serial Wombat packet is
                     # 0x55, 'x', or space, discard the entire packet.
-                    if (
+                    elif (
                         tx[1] != 0x55
                         and tx[1] != ord("x")
                         and tx[1] != ord(" ")

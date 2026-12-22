@@ -1,5 +1,15 @@
 import usb_cdc
+import supervisor
 
-# Expose only one USB CDC serial port for the Serial Wombat bridge.
-# The normal CircuitPython console/REPL COM port is disabled.
-usb_cdc.enable(console=False, data=True)
+supervisor.set_usb_identification(
+    product="Serial Wombat I2C Bridge"
+)
+
+usb_cdc.set_names(
+    data_control_interface_name="Serial Wombat I2C Bridge"
+)
+
+usb_cdc.enable(
+    console=False,
+    data=True
+)

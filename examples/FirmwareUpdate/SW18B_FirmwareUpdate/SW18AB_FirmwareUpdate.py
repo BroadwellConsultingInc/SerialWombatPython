@@ -117,7 +117,7 @@ for address in range(0x4000 * 2, (0x1F800 * 2) + 1, 0x800 * 2):
     delay(50);
 
 
-address = 0x4000 * 2;  # Bytes
+address = 0;  # Bytes
 pageaddress = address;
 tableindex = 0;
 rlecount = 0;
@@ -125,20 +125,30 @@ pagebytecount = 0;
 hexaddr = 0
 ldata = []
 
-
+data = []
+#get to address 0x4000 * 2
+while (hexaddr < 0x4000 * 2):
+       hexaddr, ldata = parseline(hexfile.readline())
+       
+address = hexaddr
+pageaddress = address
+#print (f"Starting at address {address:08x}");
 # Write all application rows except the final 512-byte commit row at 0x3F000.
 while (address < 0x1F800 * 2):
-  data = []
 
+  data = []
   while (len(data) < 512):
     if (hexaddr >= address and hexaddr < address + 512):
       data = data + ldata
+#    else:
+#       print(f"Not adding data.  len:{len(data)}, hexaddr: {hexaddr}, address: {address}")
     hexaddr, ldata = parseline(hexfile.readline())
+#    print(f"Reading address {hexaddr:08x}: {ldata} ZZZZZZZZZZZZZZZZZZZZZZZZZZZZ: {data}")
 
   if (rowIsErased(data)):
     print(f"Skipping erased row 0x{pageaddress:08x}  / 0x3FE00")
   else:
-    print(f"Writing Addr: {hex(hexaddr)}             0x{(pageaddress // 256) :03x}  / 0x3FE");
+    print(f"Writing Addr: {hex(hexaddr)}             0x{(pageaddress // 256) :03x}  / 0x3FE")
     #print (data)
     sw.writeUserBuffer(0x00,data,512);
     sw.writeFlashRow(pageaddress);
